@@ -279,7 +279,7 @@ function PortalInner({ today }: { today: string }) {
     <div className="portal-light flex min-h-screen flex-1 flex-col bg-slate-100 font-sans text-[13px] text-slate-800">
       {/* Header */}
       <header className="border-b border-slate-200 bg-white">
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-3 px-4 py-3">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3 py-3 pl-4 pr-16" /* pr-16: espacio para el botón "More" del widget de Mingle */>
           <div className="flex items-center gap-3">
             <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-600 text-white">
               <DocIcon className="h-5 w-5" />
