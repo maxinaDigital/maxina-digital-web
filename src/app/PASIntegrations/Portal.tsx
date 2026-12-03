@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
   CLIENTS,
@@ -108,15 +109,15 @@ function Badge({ state }: { state: CellState }) {
 
 function DestTag({ dest }: { dest: Dest }) {
   return (
-    <span className={`rounded px-1.5 py-px text-[10px] font-semibold tracking-wide ${dest === 'SUN' ? 'bg-indigo-100 text-indigo-700' : 'bg-teal-100 text-teal-700'}`}>
+    <span className={`rounded px-1.5 py-px text-[10px] font-semibold tracking-wide ${dest === 'SUN' ? 'bg-pas-navy/10 text-pas-navy' : 'bg-pas-teal/15 text-pas-teal-dk'}`}>
       {dest}
     </span>
   );
 }
 
 const btn =
-  'inline-flex items-center justify-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-50';
-const btnPrimary = `${btn} bg-blue-600 text-white hover:bg-blue-700`;
+  'inline-flex items-center justify-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pas-teal disabled:cursor-not-allowed disabled:opacity-50';
+const btnPrimary = `${btn} bg-pas-navy text-white hover:bg-pas-navy-dk`;
 const btnGhost = `${btn} border border-slate-300 bg-white text-slate-700 hover:bg-slate-50`;
 const btnDanger = `${btn} bg-red-600 text-white hover:bg-red-700`;
 
@@ -276,16 +277,15 @@ function PortalInner({ today }: { today: string }) {
 
   // ── render ──
   return (
-    <div className="portal-light flex min-h-screen flex-1 flex-col bg-slate-100 font-sans text-[13px] text-slate-800">
+    <div className="portal-light flex min-h-screen flex-1 flex-col bg-pas-bg font-sans text-[13px] text-slate-800">
       {/* Header */}
       <header className="border-b border-slate-200 bg-white">
+        <div className="h-1 bg-gradient-to-r from-pas-navy via-pas-navy to-pas-teal" aria-hidden />
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3 py-3 pl-4 pr-16" /* pr-16: espacio para el botón "More" del widget de Mingle */>
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-600 text-white">
-              <DocIcon className="h-5 w-5" />
-            </div>
+            <Image src="/pas-logo-160.png" alt="PAS" width={40} height={40} priority className="h-10 w-10 object-contain" />
             <div>
-              <h1 className="text-base font-semibold leading-tight text-slate-900">PAS Integrations</h1>
+              <h1 className="text-base font-semibold leading-tight text-pas-navy">PAS Integrations</h1>
               <p className="text-xs text-slate-500">Source files → SUN · EPM</p>
             </div>
           </div>
@@ -365,7 +365,7 @@ function PortalInner({ today }: { today: string }) {
               key={k}
               onClick={() => setFilter(filter === k ? 'all' : k)}
               aria-pressed={filter === k}
-              className={`rounded-lg border bg-white px-3 py-2.5 text-left transition hover:border-blue-400 ${filter === k && k !== 'all' ? 'border-blue-500 ring-2 ring-blue-100' : 'border-slate-200'}`}
+              className={`rounded-lg border bg-white px-3 py-2.5 text-left transition hover:border-pas-teal ${filter === k && k !== 'all' ? 'border-pas-teal ring-2 ring-pas-teal/20' : 'border-slate-200'}`}
             >
               <div className="flex items-center gap-1.5 text-xs text-slate-500">
                 {k !== 'all' && <StatusIcon state={k} className="h-3 w-3" />}
@@ -392,7 +392,7 @@ function PortalInner({ today }: { today: string }) {
                   role="tab"
                   aria-selected={tab === k}
                   onClick={() => setTab(k)}
-                  className={`rounded px-3 py-1 text-sm font-medium ${tab === k ? 'bg-white text-blue-700 shadow-sm' : 'text-slate-600 hover:text-slate-900'}`}
+                  className={`rounded px-3 py-1 text-sm font-medium ${tab === k ? 'bg-white text-pas-navy shadow-sm' : 'text-slate-600 hover:text-slate-900'}`}
                 >
                   {label}
                 </button>
@@ -425,7 +425,7 @@ function PortalInner({ today }: { today: string }) {
                     key={d}
                     onClick={() => setDestFilter(d)}
                     aria-pressed={destFilter === d}
-                    className={`px-2.5 py-1 first:rounded-l-md last:rounded-r-md ${destFilter === d ? 'bg-slate-800 text-white' : 'bg-white text-slate-600 hover:bg-slate-50'}`}
+                    className={`px-2.5 py-1 first:rounded-l-md last:rounded-r-md ${destFilter === d ? 'bg-pas-navy text-white' : 'bg-white text-slate-600 hover:bg-slate-50'}`}
                   >
                     {d === 'all' ? 'All' : d}
                   </button>
@@ -518,7 +518,7 @@ function PortalInner({ today }: { today: string }) {
                                         {f.name}
                                       </button>
                                       <span className="flex shrink-0 gap-0.5 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100">
-                                        <button onClick={() => setUpload({ propertyId: p.id, integrationId: integ.id, replaceId: f.id })} className="rounded p-0.5 text-slate-500 hover:bg-slate-100 hover:text-blue-700" title="Re-upload" aria-label={`Re-upload ${f.name}`}>
+                                        <button onClick={() => setUpload({ propertyId: p.id, integrationId: integ.id, replaceId: f.id })} className="rounded p-0.5 text-slate-500 hover:bg-slate-100 hover:text-pas-navy" title="Re-upload" aria-label={`Re-upload ${f.name}`}>
                                           <ReuploadIcon className="h-3.5 w-3.5" />
                                         </button>
                                         <button onClick={() => setToDelete(f)} className="rounded p-0.5 text-slate-500 hover:bg-slate-100 hover:text-red-700" title="Delete" aria-label={`Delete ${f.name}`}>
@@ -531,7 +531,7 @@ function PortalInner({ today }: { today: string }) {
                               )}
                               <button
                                 onClick={() => setUpload({ propertyId: p.id, integrationId: integ.id })}
-                                className="mt-1 inline-flex items-center gap-1 rounded px-1 text-[11px] font-medium text-blue-700 hover:bg-blue-50"
+                                className="mt-1 inline-flex items-center gap-1 rounded px-1 text-[11px] font-medium text-pas-teal-dk hover:bg-pas-teal/10"
                               >
                                 <PlusIcon className="h-3 w-3" /> Upload file
                               </button>
@@ -563,12 +563,12 @@ function PortalInner({ today }: { today: string }) {
         {/* Bottom: documents + legend */}
         <section className="grid gap-3 lg:grid-cols-3">
           <div className="rounded-lg border border-slate-200 bg-white lg:col-span-2">
-            <h2 className="border-b border-slate-200 px-3 py-2 text-sm font-semibold text-slate-900">Documents & procedures</h2>
+            <h2 className="border-b border-slate-200 px-3 py-2 text-sm font-semibold text-pas-navy">Documents & procedures</h2>
             <ul className="grid gap-x-4 px-3 py-2 sm:grid-cols-2">
               {DOCUMENTS.map((d) => (
                 <li key={d.name}>
                   <button onClick={() => notify("Demo: the document would open from the client's repository.")} className="flex w-full items-center gap-2 rounded px-1 py-1.5 text-left hover:bg-slate-50">
-                    <DocIcon className="h-4 w-4 shrink-0 text-blue-600" />
+                    <DocIcon className="h-4 w-4 shrink-0 text-pas-teal-dk" />
                     <span className="min-w-0 flex-1 truncate text-xs text-slate-700">{d.name}</span>
                     <span className="shrink-0 text-[10px] uppercase text-slate-400">
                       {d.type} · {fmtDate(d.updated, { day: '2-digit', month: 'short' })}
@@ -579,7 +579,7 @@ function PortalInner({ today }: { today: string }) {
             </ul>
           </div>
           <div className="rounded-lg border border-slate-200 bg-white">
-            <h2 className="border-b border-slate-200 px-3 py-2 text-sm font-semibold text-slate-900">Legend</h2>
+            <h2 className="border-b border-slate-200 px-3 py-2 text-sm font-semibold text-pas-navy">Legend</h2>
             <ul className="space-y-1.5 px-3 py-2 text-xs text-slate-600">
               <li className="flex items-center gap-2"><StatusIcon state="ok" /> Processed and loaded into destination</li>
               <li className="flex items-center gap-2"><StatusIcon state="processing" /> Processing (dataflow / workflow running)</li>
@@ -633,7 +633,7 @@ function PortalInner({ today }: { today: string }) {
       )}
 
       {toast && (
-        <div role="status" className="fixed left-1/2 top-4 z-[60] -translate-x-1/2 max-w-sm rounded-lg bg-slate-900 px-4 py-2.5 text-sm text-white shadow-lg">
+        <div role="status" className="fixed left-1/2 top-4 z-[60] -translate-x-1/2 max-w-sm rounded-lg bg-pas-navy px-4 py-2.5 text-sm text-white shadow-lg">
           {toast}
         </div>
       )}
@@ -690,7 +690,7 @@ function FileTable({
                 <td className={td}>—</td>
                 <td className={td} />
                 <td className={`${td} text-right`}>
-                  <button onClick={() => onUpload(p.id, iid)} className="inline-flex items-center gap-1 rounded px-2 py-1 font-medium text-blue-700 hover:bg-blue-50">
+                  <button onClick={() => onUpload(p.id, iid)} className="inline-flex items-center gap-1 rounded px-2 py-1 font-medium text-pas-teal-dk hover:bg-pas-teal/10">
                     <UploadIcon className="h-3.5 w-3.5" /> Upload
                   </button>
                 </td>
@@ -715,7 +715,7 @@ function FileTable({
                 <td className={`${td} text-right tabular-nums`}>{fmtSize(f.sizeKb)}</td>
                 <td className={`${td} text-right`} onClick={(e) => e.stopPropagation()}>
                   <span className="inline-flex gap-1">
-                    <button onClick={() => onReupload(f)} className="rounded p-1 text-slate-500 hover:bg-slate-100 hover:text-blue-700" title="Re-upload" aria-label={`Re-upload ${f.name}`}>
+                    <button onClick={() => onReupload(f)} className="rounded p-1 text-slate-500 hover:bg-slate-100 hover:text-pas-navy" title="Re-upload" aria-label={`Re-upload ${f.name}`}>
                       <ReuploadIcon />
                     </button>
                     <button onClick={() => onDelete(f)} className="rounded p-1 text-slate-500 hover:bg-slate-100 hover:text-red-700" title="Delete" aria-label={`Delete ${f.name}`}>
@@ -740,7 +740,7 @@ function FileTable({
 // ── Activity ───────────────────────────────────────────────────────────
 const ACT_LABEL: Record<Activity['action'], [string, string]> = {
   upload: ['Uploaded', 'text-slate-700'],
-  reupload: ['Re-uploaded', 'text-blue-700'],
+  reupload: ['Re-uploaded', 'text-pas-navy'],
   delete: ['Deleted', 'text-slate-700'],
   error: ['Error in', 'text-red-700'],
   processed: ['Processed', 'text-emerald-700'],
@@ -958,7 +958,7 @@ function UploadModal({
           setDrag(false);
           if (e.dataTransfer.files[0]) setFile(e.dataTransfer.files[0]);
         }}
-        className={`mt-4 flex flex-col items-center justify-center rounded-lg border-2 border-dashed px-4 py-8 text-center ${drag ? 'border-blue-500 bg-blue-50' : 'border-slate-300 bg-slate-50'}`}
+        className={`mt-4 flex flex-col items-center justify-center rounded-lg border-2 border-dashed px-4 py-8 text-center ${drag ? 'border-pas-teal bg-pas-teal/10' : 'border-slate-300 bg-slate-50'}`}
       >
         <UploadIcon className="h-7 w-7 text-slate-400" />
         {file ? (
@@ -968,7 +968,7 @@ function UploadModal({
         ) : (
           <p className="mt-2 text-sm text-slate-600">Drag the file here or</p>
         )}
-        <button type="button" onClick={() => inputRef.current?.click()} className="mt-2 text-sm font-medium text-blue-700 hover:underline">
+        <button type="button" onClick={() => inputRef.current?.click()} className="mt-2 text-sm font-medium text-pas-teal-dk hover:underline">
           {file ? 'Choose another file' : 'browse your computer'}
         </button>
         <input ref={inputRef} type="file" accept=".csv,.txt,.xml,.xlsx,.xls,.TXT" className="hidden" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />

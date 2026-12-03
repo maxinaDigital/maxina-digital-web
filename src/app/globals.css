@@ -77,6 +77,15 @@ html:has(.portal-light) ::-webkit-scrollbar-track { background: #f1f5f9; }
 html:has(.portal-light) ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 5px; }
 html:has(.portal-light) ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
 
+/* Paleta PAS (tomada del logo) para /PASIntegrations: bg-pas-navy, text-pas-teal-dk, etc. */
+@theme {
+  --color-pas-navy: #164a6e;
+  --color-pas-navy-dk: #0f3754;
+  --color-pas-teal: #30bdb8;
+  --color-pas-teal-dk: #1f8a86;
+  --color-pas-bg: #f1f6f8;
+}
+
 /* Selection */
 ::selection {
   background: var(--color-accent);
