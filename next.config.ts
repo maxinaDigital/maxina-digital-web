@@ -8,6 +8,11 @@ const nextConfig: NextConfig = {
         source: "/demo/:path*",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
+      {
+        // Portal demo para incrustar en Infor Mingle: tampoco se indexa.
+        source: "/PASIntegrations",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
     ];
   },
 };
